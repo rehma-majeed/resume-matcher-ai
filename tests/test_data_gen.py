@@ -1,5 +1,5 @@
 from pathlib import Path
-from src.matcher.data_gen import gen_candidates, gen_jobs, gen_outcomes
+from src.matcher.data_gen import gen_candidates, gen_jobs, gen_outcomes, generate_dataset
 
 def test_counts():
     c = gen_candidates(300)
@@ -25,3 +25,7 @@ def test_files_exist():
     assert (base / "candidates.jsonl").exists()
     assert (base / "jobs.jsonl").exists()
     assert (base / "outcomes.jsonl").exists()
+def test_deterministic_seed_42():
+    run1 = generate_dataset(seed=42)
+    run2 = generate_dataset(seed=42)
+    assert run1 == run2
