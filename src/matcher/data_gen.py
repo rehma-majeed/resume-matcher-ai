@@ -34,6 +34,12 @@ def gen_outcomes(cands, jobs, n=1200):
         c=random.choice(cands); j=random.choice(jobs)
         out.append({"candidate_id":c["candidate_id"],"job_id":j["job_id"],"applied_at":(BASE+timedelta(days=random.randint(0,180))).isoformat(),"shortlisted":random.randint(0,1),"applied":1,"matched":random.randint(0,1),"hired":random.randint(0,1)})
     return out
+      def generate_dataset(seed=42):
+    random.seed(seed)
+    cands = gen_candidates(300)
+    jobs = gen_jobs(60)
+    outs = gen_outcomes(cands, jobs, 1200)
+    return {"candidates": cands, "jobs": jobs, "outcomes": outs}
 
 if __name__=="__main__":
     base=Path("data/synthetic"); base.mkdir(parents=True,exist_ok=True)
@@ -42,9 +48,4 @@ if __name__=="__main__":
         with open(base/name,"w") as f:
             for r in data: f.write(json.dumps(r,sort_keys=True)+"\n")
     print("Done! 300, 60, 1200 seed=42")
-   def generate_dataset(seed=42):
-    random.seed(seed)
-    cands = gen_candidates(300)
-    jobs = gen_jobs(60)
-    outs = gen_outcomes(cands, jobs, 1200)
-    return {"candidates": cands, "jobs": jobs, "outcomes": outs}
+ 
