@@ -42,4 +42,9 @@ if __name__=="__main__":
         with open(base/name,"w") as f:
             for r in data: f.write(json.dumps(r,sort_keys=True)+"\n")
     print("Done! 300, 60, 1200 seed=42")
-   
+   def generate_dataset(seed=42):
+    random.seed(seed)
+    cands = gen_candidates(300)
+    jobs = gen_jobs(60)
+    outs = gen_outcomes(cands, jobs, 1200)
+    return {"candidates": cands, "jobs": jobs, "outcomes": outs}
