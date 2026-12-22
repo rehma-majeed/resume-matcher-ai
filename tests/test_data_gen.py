@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from src.matcher.data_gen import gen_candidates, gen_jobs, gen_outcomes
 
@@ -12,11 +11,14 @@ def test_counts():
 
 def test_schema():
     c = gen_candidates(5)[0]
-    assert "skills" in c and "profile_text" in c
+    assert "raw_skills" in c and "resume_text" in c
+    assert "city" in c and "years_exp" in c
     j = gen_jobs(5)[0]
-    assert "required_skills" in j
+    assert "required_skills" in j and "preferred_skills" in j
+    assert "created_at" in j
     o = gen_outcomes(gen_candidates(10), gen_jobs(5), 20)[0]
     assert "candidate_id" in o and "job_id" in o
+    assert "applied_at" in o and "shortlisted" in o
 
 def test_files_exist():
     base = Path("data/synthetic")
